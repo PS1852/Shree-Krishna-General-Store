@@ -3,60 +3,194 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shree Krishna General Store</title>
+    <title>Shree Krishna General Store | Quality Groceries Since 2010</title>
+    <meta name="description" content="Your trusted neighborhood grocery store in Gokul Dham. Fresh grains, household items, dairy products, and daily essentials at fair prices.">
+    <meta name="keywords" content="grocery store, general store, kirana shop, Delhi, daily essentials, grains, pulses">
     
-    <!-- External CSS -->
-    <link rel="stylesheet" href="style.css">
-    
-    <!-- Libraries -->
+    <!-- Tailwind CSS via CDN (reliable for GitHub Pages) -->
     <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Config -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: '#fff7ed',
+                100: '#ffedd5',
+                200: '#fed7aa',
+                300: '#fdba74',
+                400: '#fb923c',
+                500: '#f97316',
+                600: '#ea580c',
+                700: '#c2410c',
+                800: '#9a3412',
+                900: '#7c2d12',
+              }
+            },
+            animation: {
+              'fade-in-down': 'fadeInDown 0.3s ease-out',
+              'bounce-slow': 'bounce 2s infinite',
+            },
+            keyframes: {
+              fadeInDown: {
+                '0%': { opacity: '0', transform: 'translateY(-10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+      /* Custom Styles */
+      .gradient-text {
+        background: linear-gradient(to right, #ea580c, #dc2626);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .hero-pattern {
+        background-image: radial-gradient(#ea580c 1px, transparent 1px);
+        background-size: 32px 32px;
+        opacity: 0.05;
+      }
+
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      
+      .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #ea580c 0%, #dc2626 100%);
+        transition: all 0.3s ease;
+      }
+      
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px -5px rgba(234, 88, 12, 0.4);
+      }
+
+      .btn-whatsapp {
+        background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+        transition: all 0.3s ease;
+      }
+      
+      .btn-whatsapp:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px -5px rgba(34, 197, 94, 0.4);
+      }
+
+      /* Smooth scroll behavior */
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      
+      ::-webkit-scrollbar-thumb {
+        background: #ea580c;
+        border-radius: 5px;
+      }
+      
+      ::-webkit-scrollbar-thumb:hover {
+        background: #c2410c;
+      }
+
+      /* Image loading placeholder */
+      .img-loading {
+        background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+        background-size: 200% 100%;
+        animation: loading 1.5s infinite;
+      }
+      
+      @keyframes loading {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+      }
+
+      /* Mobile menu animation */
+      .mobile-menu-enter {
+        animation: slideDown 0.3s ease-out;
+      }
+      
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
   </head>
   <body class="bg-gray-50 text-gray-800 antialiased font-sans">
 
     <!-- Header -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-100 transition-all duration-300">
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100 transition-all duration-300" id="header">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-20">
           <!-- Logo -->
           <div class="flex items-center">
-            <a href="#" class="flex items-center space-x-2 group">
-              <div class="bg-orange-100 p-2 rounded-lg group-hover:bg-orange-200 transition-colors">
-                <i data-lucide="store" class="h-6 w-6 text-orange-600"></i>
+            <a href="#" class="flex items-center space-x-3 group">
+              <div class="bg-primary-100 p-2.5 rounded-xl group-hover:bg-primary-200 transition-all duration-300 transform group-hover:scale-105">
+                <i data-lucide="store" class="h-6 w-6 text-primary-600"></i>
               </div>
-              <span class="text-xl md:text-2xl font-bold text-gray-900 tracking-tight">
-                Shree Krishna <span class="text-orange-600">Store</span>
-              </span>
+              <div class="flex flex-col">
+                <span class="text-xl md:text-2xl font-bold text-gray-900 tracking-tight leading-none">
+                  Shree Krishna
+                </span>
+                <span class="text-xs text-primary-600 font-semibold tracking-wider uppercase">General Store</span>
+              </div>
             </a>
           </div>
 
           <!-- Desktop Navigation -->
-          <nav class="hidden md:flex space-x-8">
-            <a href="#hero" class="text-gray-600 hover:text-orange-600 font-medium transition-colors duration-200 py-2">Home</a>
-            <a href="#categories" class="text-gray-600 hover:text-orange-600 font-medium transition-colors duration-200 py-2">Products</a>
-            <a href="#features" class="text-gray-600 hover:text-orange-600 font-medium transition-colors duration-200 py-2">Why Us</a>
-            <a href="#testimonials" class="text-gray-600 hover:text-orange-600 font-medium transition-colors duration-200 py-2">Reviews</a>
-            <a href="#contact" class="px-5 py-2.5 rounded-full bg-gray-900 text-white font-medium hover:bg-gray-800 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">Contact Us</a>
+          <nav class="hidden md:flex items-center space-x-1">
+            <a href="#hero" class="px-4 py-2 rounded-lg text-gray-600 hover:text-primary-600 hover:bg-primary-50 font-medium transition-all duration-200">Home</a>
+            <a href="#products" class="px-4 py-2 rounded-lg text-gray-600 hover:text-primary-600 hover:bg-primary-50 font-medium transition-all duration-200">Products</a>
+            <a href="#why-us" class="px-4 py-2 rounded-lg text-gray-600 hover:text-primary-600 hover:bg-primary-50 font-medium transition-all duration-200">Why Us</a>
+            <a href="#reviews" class="px-4 py-2 rounded-lg text-gray-600 hover:text-primary-600 hover:bg-primary-50 font-medium transition-all duration-200">Reviews</a>
+            <a href="#contact" class="ml-4 px-6 py-2.5 rounded-full bg-gray-900 text-white font-semibold hover:bg-gray-800 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">Contact Us</a>
           </nav>
 
           <!-- Mobile Menu Button -->
           <div class="md:hidden flex items-center">
-            <button id="mobile-menu-btn" class="text-gray-600 hover:text-orange-600 focus:outline-none p-2 rounded-md hover:bg-orange-50 transition-colors" aria-label="Open menu">
-              <i id="menu-icon" data-lucide="menu" class="h-7 w-7"></i>
-              <i id="close-icon" data-lucide="x" class="h-7 w-7 hidden"></i>
+            <button id="mobile-menu-btn" class="text-gray-600 hover:text-primary-600 focus:outline-none p-2 rounded-lg hover:bg-primary-50 transition-all duration-200" aria-label="Toggle menu" aria-expanded="false">
+              <i id="menu-icon" data-lucide="menu" class="h-6 w-6"></i>
+              <i id="close-icon" data-lucide="x" class="h-6 w-6 hidden"></i>
             </button>
           </div>
         </div>
       </div>
 
       <!-- Mobile Navigation Panel -->
-      <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl z-40 origin-top animate-fade-in-down">
-        <div class="px-4 pt-4 pb-6 space-y-2">
-          <a href="#hero" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 transition-colors">Home</a>
-          <a href="#categories" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 transition-colors">Products</a>
-          <a href="#features" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 transition-colors">Why Us</a>
-          <a href="#testimonials" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 transition-colors">Reviews</a>
-          <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-bold text-white bg-orange-600 hover:bg-orange-700 transition-colors shadow-md mt-4 text-center">Contact Us</a>
+      <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-2xl z-40">
+        <div class="px-4 py-6 space-y-2">
+          <a href="#hero" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50 transition-all">Home</a>
+          <a href="#products" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50 transition-all">Products</a>
+          <a href="#why-us" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50 transition-all">Why Us</a>
+          <a href="#reviews" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50 transition-all">Reviews</a>
+          <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-bold text-white bg-primary-600 hover:bg-primary-700 transition-all shadow-lg mt-4 text-center">Contact Us</a>
         </div>
       </div>
     </header>
@@ -64,158 +198,335 @@
     <!-- Main Content -->
     <main>
       <!-- Hero Section -->
-      <section id="hero" class="relative bg-orange-50 overflow-hidden">
-        <div class="max-w-7xl mx-auto">
-          <div class="relative z-10 pb-8 bg-orange-50 sm:pb-16 md:pb-20 lg:max-w-2xl lg:w-full lg:pb-28 xl:pb-32">
-            <div class="mt-8 mx-auto max-w-7xl px-4 sm:mt-12 sm:px-6 md:mt-16 lg:mt-20 lg:px-8 xl:mt-28">
-              <div class="sm:text-center lg:text-left">
-                <div class="inline-flex items-center px-3 py-1 rounded-full border border-orange-200 bg-orange-100 text-orange-800 text-xs sm:text-sm font-medium mb-6">
-                  <span class="flex h-2 w-2 rounded-full bg-orange-600 mr-2"></span>
-                  Open Daily 8:00 AM - 9:30 PM
+      <section id="hero" class="relative bg-gradient-to-br from-primary-50 via-orange-50 to-white overflow-hidden min-h-[90vh] flex items-center">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 hero-pattern"></div>
+        
+        <!-- Decorative Elements -->
+        <div class="absolute top-20 right-10 w-72 h-72 bg-primary-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
+        <div class="absolute bottom-20 left-10 w-72 h-72 bg-yellow-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse" style="animation-delay: 1s;"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10 w-full">
+          <div class="grid lg:grid-cols-2 gap-12 items-center px-4 sm:px-6 lg:px-8 py-12 lg:py-0">
+            <!-- Content -->
+            <div class="text-center lg:text-left">
+              <div class="inline-flex items-center px-4 py-2 rounded-full border border-primary-200 bg-white/80 backdrop-blur-sm text-primary-800 text-sm font-semibold mb-6 shadow-sm">
+                <span class="flex h-2.5 w-2.5 rounded-full bg-green-500 mr-2 animate-pulse"></span>
+                Open Daily 8:00 AM - 9:30 PM
+              </div>
+              
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-gray-900 leading-tight mb-6">
+                <span class="block">Your Trusted</span>
+                <span class="block gradient-text mt-2">Neighborhood Store</span>
+              </h1>
+              
+              <p class="mt-4 text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                Fresh groceries, daily essentials, and household items delivered with a smile. Serving the community with quality products and fair prices since <span class="font-bold text-primary-600">2010</span>.
+              </p>
+              
+              <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                <a href="tel:+919876543210" class="btn-primary inline-flex items-center justify-center px-8 py-4 rounded-full text-white font-bold text-lg shadow-lg">
+                  <i data-lucide="phone-call" class="w-5 h-5 mr-2"></i>
+                  Call To Order
+                </a>
+                <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="btn-whatsapp inline-flex items-center justify-center px-8 py-4 rounded-full text-white font-bold text-lg shadow-lg">
+                  <i data-lucide="message-circle" class="w-5 h-5 mr-2"></i>
+                  WhatsApp Order
+                </a>
+              </div>
+
+              <!-- Trust Badges -->
+              <div class="mt-10 flex flex-wrap justify-center lg:justify-start gap-6 text-sm text-gray-500">
+                <div class="flex items-center">
+                  <i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2"></i>
+                  <span>Free Home Delivery</span>
                 </div>
-                <h1 class="text-3xl tracking-tight font-extrabold text-gray-900 sm:text-5xl md:text-6xl mb-4 sm:mb-6">
-                  <span class="block">Your Trusted</span>
-                  <span class="block text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-red-600">Neighborhood Shop</span>
-                </h1>
-                <p class="mt-3 text-base text-gray-600 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0 leading-relaxed">
-                  Fresh groceries, daily essentials, and household items delivered with a smile. Serving the community with quality products and fair prices since 2010.
-                </p>
-                <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:justify-center lg:justify-start gap-4">
-                  <div class="rounded-full shadow-lg w-full sm:w-auto">
-                    <!-- Updated Button: Strong Orange Background for visibility -->
-                    <a href="tel:+919876543210" class="w-full flex items-center justify-center px-8 py-4 border border-transparent text-base font-bold rounded-full text-white bg-orange-600 hover:bg-orange-700 md:text-lg transition-all transform hover:-translate-y-1">
-                      <i data-lucide="phone-call" class="w-5 h-5 mr-2"></i>
-                      Call To Order
-                    </a>
+                <div class="flex items-center">
+                  <i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2"></i>
+                  <span>500+ Happy Families</span>
+                </div>
+                <div class="flex items-center">
+                  <i data-lucide="check-circle" class="w-5 h-5 text-green-500 mr-2"></i>
+                  <span>Fresh Guaranteed</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="relative lg:h-[600px] flex items-center justify-center">
+              <div class="relative w-full max-w-lg lg:max-w-none">
+                <div class="absolute inset-0 bg-gradient-to-r from-primary-400 to-red-400 rounded-3xl transform rotate-3 opacity-20"></div>
+                <img 
+                  src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&q=80&w=1000" 
+                  alt="Shree Krishna General Store - Fresh groceries and daily essentials" 
+                  class="relative rounded-3xl shadow-2xl w-full h-auto object-cover transform hover:scale-[1.02] transition-transform duration-500"
+                  loading="eager"
+                  onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=1000'"
+                >
+                
+                <!-- Floating Badge -->
+                <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl flex items-center space-x-3 animate-bounce-slow">
+                  <div class="bg-green-100 p-3 rounded-full">
+                    <i data-lucide="award" class="w-6 h-6 text-green-600"></i>
                   </div>
-                  <div class="w-full sm:w-auto">
-                    <!-- WhatsApp Button: Green for familiarity -->
-                    <a href="https://wa.me/919876543210" class="w-full flex items-center justify-center px-8 py-4 border border-transparent text-base font-bold rounded-full text-white bg-green-600 hover:bg-green-700 md:text-lg transition-all transform hover:-translate-y-1 shadow-lg">
-                      <i data-lucide="message-circle" class="w-5 h-5 mr-2"></i>
-                      WhatsApp
-                    </a>
+                  <div>
+                    <p class="text-sm text-gray-500">Trusted Since</p>
+                    <p class="text-xl font-bold text-gray-900">2010</p>
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <div class="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
-          <!-- Real Indian Grocery Store Image -->
-          <img class="h-64 w-full object-cover sm:h-72 md:h-96 lg:w-full lg:h-full" src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&q=80&w=1000" alt="Shree Krishna General Store Interior" />
-          <div class="absolute inset-0 bg-gradient-to-r from-orange-50 to-transparent lg:via-orange-50/50"></div>
+      </section>
+
+      <!-- Stats Section -->
+      <section class="py-10 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div class="p-4">
+              <p class="text-3xl sm:text-4xl font-bold text-primary-600">14+</p>
+              <p class="text-sm text-gray-500 mt-1">Years Experience</p>
+            </div>
+            <div class="p-4">
+              <p class="text-3xl sm:text-4xl font-bold text-primary-600">500+</p>
+              <p class="text-sm text-gray-500 mt-1">Happy Customers</p>
+            </div>
+            <div class="p-4">
+              <p class="text-3xl sm:text-4xl font-bold text-primary-600">1000+</p>
+              <p class="text-sm text-gray-500 mt-1">Products</p>
+            </div>
+            <div class="p-4">
+              <p class="text-3xl sm:text-4xl font-bold text-primary-600">4.9</p>
+              <p class="text-sm text-gray-500 mt-1">Customer Rating</p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- Categories Section -->
-      <section id="categories" class="py-16 sm:py-20 bg-white">
+      <!-- Products Section -->
+      <section id="products" class="py-20 sm:py-24 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-            <h2 class="text-sm sm:text-base text-orange-600 font-bold tracking-wide uppercase">Our Products</h2>
-            <p class="mt-2 text-2xl sm:text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-primary-600 font-bold tracking-wider uppercase text-sm">Our Products</span>
+            <h2 class="mt-2 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900">
               Everything You Need
-            </p>
-            <p class="mt-4 text-lg sm:text-xl text-gray-500">
-              Hand-picked fresh products for your family.
+            </h2>
+            <p class="mt-4 text-lg text-gray-500">
+              Hand-picked fresh products for your family, sourced directly from trusted suppliers.
             </p>
           </div>
 
-          <div class="grid gap-6 sm:gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-            <!-- Category 1 -->
-            <div class="group relative bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100">
-              <div class="relative w-full h-48 sm:h-56 overflow-hidden">
-                <div class="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors z-10"></div>
-                <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?q=80&w=800&auto=format&fit=crop" alt="Daily Groceries" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+          <div class="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+            <!-- Category 1: Grains & Pulses -->
+            <div class="group bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 card-hover">
+              <div class="relative h-56 overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <img 
+                  src="https://images.unsplash.com/photo-1586201375761-83865001e31c?q=80&w=800&auto=format&fit=crop" 
+                  alt="Premium Basmati Rice, Toor Dal, Wheat Atta, and organic spices" 
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  loading="lazy"
+                  onerror="this.parentElement.innerHTML='<div class=\'w-full h-full bg-primary-100 flex items-center justify-center\'><i data-lucide=\'wheat\' class=\'w-16 h-16 text-primary-400\'></i></div>'"
+                >
+                <div class="absolute bottom-4 left-4 z-20 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                  <span class="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary-600">Best Sellers</span>
+                </div>
               </div>
-              <div class="p-5 sm:p-6">
-                <h3 class="text-lg sm:text-xl font-bold text-gray-900 group-hover:text-orange-600 transition-colors">Grains & Pulses</h3>
-                <p class="mt-2 text-sm text-gray-500">Basmati Rice, Toor Dal, Atta, and organic spices.</p>
-              </div>
-            </div>
-            <!-- Category 2 -->
-            <div class="group relative bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100">
-              <div class="relative w-full h-48 sm:h-56 overflow-hidden">
-                <div class="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors z-10"></div>
-                <img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?q=80&w=800&auto=format&fit=crop" alt="Household Items" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-              </div>
-              <div class="p-5 sm:p-6">
-                <h3 class="text-lg sm:text-xl font-bold text-gray-900 group-hover:text-orange-600 transition-colors">Household Care</h3>
-                <p class="mt-2 text-sm text-gray-500">Detergents, cleaners, soaps, and hygiene essentials.</p>
-              </div>
-            </div>
-            <!-- Category 3 -->
-            <div class="group relative bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100">
-              <div class="relative w-full h-48 sm:h-56 overflow-hidden">
-                <div class="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors z-10"></div>
-                <img src="https://images.unsplash.com/photo-1599490659213-e2b9527bd087?q=80&w=800&auto=format&fit=crop" alt="Snacks & Beverages" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-              </div>
-              <div class="p-5 sm:p-6">
-                <h3 class="text-lg sm:text-xl font-bold text-gray-900 group-hover:text-orange-600 transition-colors">Snacks & Drinks</h3>
-                <p class="mt-2 text-sm text-gray-500">Namkeen, biscuits, chips, cold drinks, and juices.</p>
+              <div class="p-6">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="text-xl font-bold text-gray-900 group-hover:text-primary-600 transition-colors">Grains & Pulses</h3>
+                  <i data-lucide="wheat" class="w-5 h-5 text-primary-400"></i>
+                </div>
+                <p class="text-gray-500 text-sm leading-relaxed">Premium Basmati Rice, Toor Dal, Wheat Atta, and hand-picked organic spices.</p>
+                <button class="mt-4 text-primary-600 font-semibold text-sm flex items-center group-hover:translate-x-2 transition-transform">
+                  View Products <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                </button>
               </div>
             </div>
-            <!-- Category 4 -->
-            <div class="group relative bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100">
-              <div class="relative w-full h-48 sm:h-56 overflow-hidden">
-                <div class="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors z-10"></div>
-                <img src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?q=80&w=800&auto=format&fit=crop" alt="Daily Essentials" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+
+            <!-- Category 2: Household Care -->
+            <div class="group bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 card-hover">
+              <div class="relative h-56 overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <img 
+                  src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?q=80&w=800&auto=format&fit=crop" 
+                  alt="Household cleaning products, detergents, and hygiene essentials" 
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  loading="lazy"
+                  onerror="this.parentElement.innerHTML='<div class=\'w-full h-full bg-blue-100 flex items-center justify-center\'><i data-lucide=\'sparkles\' class=\'w-16 h-16 text-blue-400\'></i></div>'"
+                >
               </div>
-              <div class="p-5 sm:p-6">
-                <h3 class="text-lg sm:text-xl font-bold text-gray-900 group-hover:text-orange-600 transition-colors">Dairy & Bakery</h3>
-                <p class="mt-2 text-sm text-gray-500">Fresh milk, curd, bread, butter, and eggs.</p>
+              <div class="p-6">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="text-xl font-bold text-gray-900 group-hover:text-primary-600 transition-colors">Household Care</h3>
+                  <i data-lucide="sparkles" class="w-5 h-5 text-primary-400"></i>
+                </div>
+                <p class="text-gray-500 text-sm leading-relaxed">Quality detergents, surface cleaners, soaps, and personal hygiene essentials.</p>
+                <button class="mt-4 text-primary-600 font-semibold text-sm flex items-center group-hover:translate-x-2 transition-transform">
+                  View Products <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                </button>
               </div>
             </div>
+
+            <!-- Category 3: Snacks & Beverages -->
+            <div class="group bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 card-hover">
+              <div class="relative h-56 overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <img 
+                  src="https://images.unsplash.com/photo-1599490659213-e2b9527bd087?q=80&w=800&auto=format&fit=crop" 
+                  alt="Namkeen, biscuits, chips, cold drinks, and fresh juices" 
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  loading="lazy"
+                  onerror="this.parentElement.innerHTML='<div class=\'w-full h-full bg-yellow-100 flex items-center justify-center\'><i data-lucide=\'cookie\' class=\'w-16 h-16 text-yellow-400\'></i></div>'"
+                >
+                <div class="absolute bottom-4 left-4 z-20 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                  <span class="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-red-500">Hot Items</span>
+                </div>
+              </div>
+              <div class="p-6">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="text-xl font-bold text-gray-900 group-hover:text-primary-600 transition-colors">Snacks & Drinks</h3>
+                  <i data-lucide="cookie" class="w-5 h-5 text-primary-400"></i>
+                </div>
+                <p class="text-gray-500 text-sm leading-relaxed">Indian namkeen, biscuits, chips, cold drinks, and fresh fruit juices.</p>
+                <button class="mt-4 text-primary-600 font-semibold text-sm flex items-center group-hover:translate-x-2 transition-transform">
+                  View Products <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Category 4: Dairy & Bakery -->
+            <div class="group bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 card-hover">
+              <div class="relative h-56 overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <img 
+                  src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?q=80&w=800&auto=format&fit=crop" 
+                  alt="Fresh milk, curd, bread, butter, and eggs delivered daily" 
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  loading="lazy"
+                  onerror="this.parentElement.innerHTML='<div class=\'w-full h-full bg-orange-100 flex items-center justify-center\'><i data-lucide=\'milk\' class=\'w-16 h-16 text-orange-400\'></i></div>'"
+                >
+              </div>
+              <div class="p-6">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="text-xl font-bold text-gray-900 group-hover:text-primary-600 transition-colors">Dairy & Bakery</h3>
+                  <i data-lucide="milk" class="w-5 h-5 text-primary-400"></i>
+                </div>
+                <p class="text-gray-500 text-sm leading-relaxed">Farm-fresh milk, curd, bread, butter, cheese, and eggs delivered daily.</p>
+                <button class="mt-4 text-primary-600 font-semibold text-sm flex items-center group-hover:translate-x-2 transition-transform">
+                  View Products <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div class="mt-12 text-center">
+            <p class="text-gray-500 mb-4">Can't find what you're looking for?</p>
+            <a href="https://wa.me/919876543210" class="inline-flex items-center text-primary-600 font-bold hover:text-primary-700 transition-colors">
+              <i data-lucide="message-circle" class="w-5 h-5 mr-2"></i>
+              Ask us on WhatsApp - We probably have it!
+            </a>
           </div>
         </div>
       </section>
 
-      <!-- Features Section -->
-      <section id="features" class="py-16 sm:py-20 bg-orange-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center mb-12 sm:mb-16">
-            <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Why Shop With Us?</h2>
-            <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">We aren't just a shop; we are your neighbors.</p>
+      <!-- Why Us Section -->
+      <section id="why-us" class="py-20 sm:py-24 bg-gradient-to-b from-primary-50 to-white relative overflow-hidden">
+        <!-- Decorative Background -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+          <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
+          <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-yellow-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-primary-600 font-bold tracking-wider uppercase text-sm">Why Choose Us</span>
+            <h2 class="mt-2 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900">
+              More Than Just a Store
+            </h2>
+            <p class="mt-4 text-lg text-gray-500">
+              We aren't just a shop; we are your neighbors, your friends, and your trusted partners in daily living.
+            </p>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <!-- Feature 1 -->
-            <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-orange-100 flex flex-col items-center text-center hover:shadow-xl transition-shadow duration-300">
-              <div class="flex items-center justify-center h-16 w-16 sm:h-20 sm:w-20 rounded-2xl bg-orange-100 mb-4 sm:mb-6 text-orange-600 transform transition-transform hover:scale-110">
-                <i data-lucide="shield-check" class="h-8 w-8 sm:h-10 sm:w-10"></i>
+            <div class="bg-white p-8 rounded-3xl shadow-lg border border-primary-100 flex flex-col items-center text-center group hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+              <div class="flex items-center justify-center h-20 w-20 rounded-2xl bg-gradient-to-br from-primary-100 to-primary-200 mb-6 text-primary-600 transform transition-transform group-hover:scale-110 group-hover:rotate-3">
+                <i data-lucide="shield-check" class="h-10 w-10"></i>
               </div>
-              <h3 class="text-xl font-bold text-gray-900 mb-2 sm:mb-3">Top Quality</h3>
-              <p class="text-gray-500 leading-relaxed text-sm sm:text-base">We don't compromise on quality. Every grain and packet is checked before it reaches our shelves.</p>
+              <h3 class="text-2xl font-bold text-gray-900 mb-3">Uncompromising Quality</h3>
+              <p class="text-gray-500 leading-relaxed">Every grain, packet, and product is hand-checked. We source directly from trusted suppliers to ensure freshness and authenticity.</p>
             </div>
+
             <!-- Feature 2 -->
-            <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-orange-100 flex flex-col items-center text-center hover:shadow-xl transition-shadow duration-300">
-              <div class="flex items-center justify-center h-16 w-16 sm:h-20 sm:w-20 rounded-2xl bg-orange-100 mb-4 sm:mb-6 text-orange-600 transform transition-transform hover:scale-110">
-                <i data-lucide="indian-rupee" class="h-8 w-8 sm:h-10 sm:w-10"></i>
+            <div class="bg-white p-8 rounded-3xl shadow-lg border border-primary-100 flex flex-col items-center text-center group hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+              <div class="flex items-center justify-center h-20 w-20 rounded-2xl bg-gradient-to-br from-green-100 to-green-200 mb-6 text-green-600 transform transition-transform group-hover:scale-110 group-hover:rotate-3">
+                <i data-lucide="badge-indian-rupee" class="h-10 w-10"></i>
               </div>
-              <h3 class="text-xl font-bold text-gray-900 mb-2 sm:mb-3">Fair Pricing</h3>
-              <p class="text-gray-500 leading-relaxed text-sm sm:text-base">Genuine MRP and discounts on loose items. We believe in building trust, not just profits.</p>
+              <h3 class="text-2xl font-bold text-gray-900 mb-3">Honest Pricing</h3>
+              <p class="text-gray-500 leading-relaxed">Genuine MRP on all branded items. Special discounts on bulk purchases and loose items. No hidden charges, ever.</p>
             </div>
+
             <!-- Feature 3 -->
-            <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-orange-100 flex flex-col items-center text-center hover:shadow-xl transition-shadow duration-300">
-              <div class="flex items-center justify-center h-16 w-16 sm:h-20 sm:w-20 rounded-2xl bg-orange-100 mb-4 sm:mb-6 text-orange-600 transform transition-transform hover:scale-110">
-                <i data-lucide="users" class="h-8 w-8 sm:h-10 sm:w-10"></i>
+            <div class="bg-white p-8 rounded-3xl shadow-lg border border-primary-100 flex flex-col items-center text-center group hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+              <div class="flex items-center justify-center h-20 w-20 rounded-2xl bg-gradient-to-br from-blue-100 to-blue-200 mb-6 text-blue-600 transform transition-transform group-hover:scale-110 group-hover:rotate-3">
+                <i data-lucide="heart-handshake" class="h-10 w-10"></i>
               </div>
-              <h3 class="text-xl font-bold text-gray-900 mb-2 sm:mb-3">Trusted Locally</h3>
-              <p class="text-gray-500 leading-relaxed text-sm sm:text-base">Over 500+ loyal families. We know our customers by name and treat them like family.</p>
+              <h3 class="text-2xl font-bold text-gray-900 mb-3">Personal Touch</h3>
+              <p class="text-gray-500 leading-relaxed">We know our customers by name. Phone orders, home delivery, and credit facilities for regular customers—because you're family.</p>
+            </div>
+          </div>
+
+          <!-- Additional Features Grid -->
+          <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="flex items-center space-x-3 p-4 bg-white rounded-xl shadow-sm">
+              <i data-lucide="truck" class="w-8 h-8 text-primary-500"></i>
+              <div>
+                <p class="font-bold text-gray-900">Free Delivery</p>
+                <p class="text-xs text-gray-500">Within 2km radius</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-3 p-4 bg-white rounded-xl shadow-sm">
+              <i data-lucide="clock" class="w-8 h-8 text-primary-500"></i>
+              <div>
+                <p class="font-bold text-gray-900">Quick Service</p>
+                <p class="text-xs text-gray-500">15 min packing</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-3 p-4 bg-white rounded-xl shadow-sm">
+              <i data-lucide="refresh-cw" class="w-8 h-8 text-primary-500"></i>
+              <div>
+                <p class="font-bold text-gray-900">Easy Returns</p>
+                <p class="text-xs text-gray-500">Damaged goods</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-3 p-4 bg-white rounded-xl shadow-sm">
+              <i data-lucide="credit-card" class="w-8 h-8 text-primary-500"></i>
+              <div>
+                <p class="font-bold text-gray-900">All Payments</p>
+                <p class="text-xs text-gray-500">Cash, UPI, Card</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Testimonials Section -->
-      <section id="testimonials" class="py-16 sm:py-20 bg-white">
+      <!-- Reviews Section -->
+      <section id="reviews" class="py-20 sm:py-24 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 class="text-3xl font-extrabold text-center text-gray-900 mb-10 sm:mb-12">
-            What Our Neighbors Say
-          </h2>
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-primary-600 font-bold tracking-wider uppercase text-sm">Testimonials</span>
+            <h2 class="mt-2 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900">
+              What Our Neighbors Say
+            </h2>
+          </div>
           
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <!-- Testimonial 1 -->
-            <div class="bg-gray-50 p-6 sm:p-8 rounded-2xl relative border border-gray-100 hover:border-orange-200 transition-colors">
+            <div class="bg-gray-50 p-8 rounded-2xl relative border border-gray-100 hover:border-primary-200 hover:shadow-xl transition-all duration-300">
               <div class="flex mb-4 text-yellow-400">
                 <i data-lucide="star" class="h-5 w-5 fill-current"></i>
                 <i data-lucide="star" class="h-5 w-5 fill-current"></i>
@@ -223,17 +534,21 @@
                 <i data-lucide="star" class="h-5 w-5 fill-current"></i>
                 <i data-lucide="star" class="h-5 w-5 fill-current"></i>
               </div>
-              <p class="text-gray-700 italic mb-6 leading-relaxed text-sm sm:text-base">"I have been buying my monthly ration from Shree Krishna Store for 5 years. The quality of dal and rice is excellent."</p>
-              <div class="flex items-center border-t border-gray-200 pt-4">
-                <div class="h-12 w-12 rounded-full bg-orange-200 flex items-center justify-center text-orange-700 font-bold text-xl">R</div>
+              <div class="mb-6">
+                <i data-lucide="quote" class="w-8 h-8 text-primary-200 mb-2"></i>
+                <p class="text-gray-700 italic leading-relaxed">"I have been buying my monthly ration from Shree Krishna Store for 5 years. The quality of dal and rice is consistently excellent. They never compromise on standards."</p>
+              </div>
+              <div class="flex items-center pt-6 border-t border-gray-200">
+                <div class="h-12 w-12 rounded-full bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center text-white font-bold text-xl">R</div>
                 <div class="ml-4">
                   <p class="text-base font-bold text-gray-900">Rajesh Kumar</p>
                   <p class="text-xs text-gray-500 font-medium uppercase tracking-wider">Sector 4 Resident</p>
                 </div>
               </div>
             </div>
+
             <!-- Testimonial 2 -->
-            <div class="bg-gray-50 p-6 sm:p-8 rounded-2xl relative border border-gray-100 hover:border-orange-200 transition-colors">
+            <div class="bg-gray-50 p-8 rounded-2xl relative border border-gray-100 hover:border-primary-200 hover:shadow-xl transition-all duration-300">
               <div class="flex mb-4 text-yellow-400">
                 <i data-lucide="star" class="h-5 w-5 fill-current"></i>
                 <i data-lucide="star" class="h-5 w-5 fill-current"></i>
@@ -241,17 +556,21 @@
                 <i data-lucide="star" class="h-5 w-5 fill-current"></i>
                 <i data-lucide="star" class="h-5 w-5 fill-current"></i>
               </div>
-              <p class="text-gray-700 italic mb-6 leading-relaxed text-sm sm:text-base">"Very polite behavior by the owner. I call them, give my list, and they keep it packed for me to pick up. Saves so much time!"</p>
-              <div class="flex items-center border-t border-gray-200 pt-4">
-                <div class="h-12 w-12 rounded-full bg-orange-200 flex items-center justify-center text-orange-700 font-bold text-xl">P</div>
+              <div class="mb-6">
+                <i data-lucide="quote" class="w-8 h-8 text-primary-200 mb-2"></i>
+                <p class="text-gray-700 italic leading-relaxed">"Very polite behavior by the owner. I call them, give my list, and they keep it packed for me to pick up. Saves so much time! Their home delivery is also very prompt."</p>
+              </div>
+              <div class="flex items-center pt-6 border-t border-gray-200">
+                <div class="h-12 w-12 rounded-full bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center text-white font-bold text-xl">P</div>
                 <div class="ml-4">
                   <p class="text-base font-bold text-gray-900">Priya Sharma</p>
                   <p class="text-xs text-gray-500 font-medium uppercase tracking-wider">Homemaker</p>
                 </div>
               </div>
             </div>
+
             <!-- Testimonial 3 -->
-            <div class="bg-gray-50 p-6 sm:p-8 rounded-2xl relative border border-gray-100 hover:border-orange-200 transition-colors">
+            <div class="bg-gray-50 p-8 rounded-2xl relative border border-gray-100 hover:border-primary-200 hover:shadow-xl transition-all duration-300">
               <div class="flex mb-4 text-yellow-400">
                 <i data-lucide="star" class="h-5 w-5 fill-current"></i>
                 <i data-lucide="star" class="h-5 w-5 fill-current"></i>
@@ -259,9 +578,12 @@
                 <i data-lucide="star" class="h-5 w-5 fill-current"></i>
                 <i data-lucide="star" class="h-5 w-5 text-gray-300"></i>
               </div>
-              <p class="text-gray-700 italic mb-6 leading-relaxed text-sm sm:text-base">"Clean shop and genuine rates. You find all the new snacks and biscuits here. My kids always drag me here for chocolates."</p>
-              <div class="flex items-center border-t border-gray-200 pt-4">
-                <div class="h-12 w-12 rounded-full bg-orange-200 flex items-center justify-center text-orange-700 font-bold text-xl">A</div>
+              <div class="mb-6">
+                <i data-lucide="quote" class="w-8 h-8 text-primary-200 mb-2"></i>
+                <p class="text-gray-700 italic leading-relaxed">"Clean shop and genuine rates. You find all the new snacks and biscuits here. My kids always drag me here for chocolates! The staff is very friendly."</p>
+              </div>
+              <div class="flex items-center pt-6 border-t border-gray-200">
+                <div class="h-12 w-12 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold text-xl">A</div>
                 <div class="ml-4">
                   <p class="text-base font-bold text-gray-900">Amit Patel</p>
                   <p class="text-xs text-gray-500 font-medium uppercase tracking-wider">Regular Customer</p>
@@ -273,29 +595,29 @@
       </section>
 
       <!-- Contact Section -->
-      <section id="contact" class="py-16 sm:py-20 bg-gray-900 text-white relative overflow-hidden">
+      <section id="contact" class="py-20 sm:py-24 bg-gray-900 text-white relative overflow-hidden">
         <!-- Background Pattern -->
-        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ea580c 1px, transparent 1px); background-size: 32px 32px;"></div>
+        <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(#ea580c 2px, transparent 2px); background-size: 40px 40px;"></div>
         
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 sm:gap-16 items-center">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             
             <!-- Contact Info -->
-            <div class="order-2 lg:order-1">
-              <span class="text-orange-500 font-bold tracking-wider uppercase text-sm">Find Us</span>
-              <h2 class="text-3xl sm:text-4xl font-extrabold mb-6 mt-2">Visit Us Today</h2>
-              <p class="text-gray-400 mb-10 text-base sm:text-lg leading-relaxed">
-                We are conveniently located in the main market of Gokul Dham. <br/>Drop by for your daily needs or give us a call!
+            <div>
+              <span class="text-primary-500 font-bold tracking-wider uppercase text-sm">Get In Touch</span>
+              <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-6 mt-2">Visit Us Today</h2>
+              <p class="text-gray-400 mb-10 text-lg leading-relaxed">
+                We are conveniently located in the heart of Gokul Dham Market. Drop by for your daily needs, or reach out to us for home delivery!
               </p>
 
-              <div class="space-y-6 sm:space-y-8">
-                <div class="flex items-start">
-                  <div class="flex-shrink-0 bg-gray-800 p-3 rounded-lg">
-                    <i data-lucide="map-pin" class="h-6 w-6 text-orange-500"></i>
+              <div class="space-y-6">
+                <div class="flex items-start group">
+                  <div class="flex-shrink-0 bg-gray-800 p-3 rounded-xl group-hover:bg-primary-600 transition-colors duration-300">
+                    <i data-lucide="map-pin" class="h-6 w-6 text-primary-500 group-hover:text-white"></i>
                   </div>
                   <div class="ml-5">
                     <h3 class="text-lg font-bold text-white">Our Address</h3>
-                    <p class="mt-2 text-gray-400 text-sm sm:text-base">
+                    <p class="mt-1 text-gray-400">
                       Shop No. 12, Gokul Dham Market,<br />
                       Sector 4, R.K. Puram,<br />
                       New Delhi - 110022
@@ -303,55 +625,85 @@
                   </div>
                 </div>
 
-                <div class="flex items-start">
-                  <div class="flex-shrink-0 bg-gray-800 p-3 rounded-lg">
-                    <i data-lucide="phone" class="h-6 w-6 text-orange-500"></i>
+                <div class="flex items-start group">
+                  <div class="flex-shrink-0 bg-gray-800 p-3 rounded-xl group-hover:bg-green-600 transition-colors duration-300">
+                    <i data-lucide="phone" class="h-6 w-6 text-primary-500 group-hover:text-white"></i>
                   </div>
                   <div class="ml-5">
-                    <h3 class="text-lg font-bold text-white">Call Us</h3>
-                    <p class="mt-2 text-gray-400 text-base sm:text-lg">+91 98765 43210</p>
-                    <p class="text-gray-500 text-sm">Available on WhatsApp</p>
+                    <h3 class="text-lg font-bold text-white">Phone & WhatsApp</h3>
+                    <p class="mt-1 text-gray-400 text-lg">+91 98765 43210</p>
+                    <a href="https://wa.me/919876543210" class="inline-flex items-center mt-2 text-green-400 hover:text-green-300 transition-colors text-sm">
+                      <i data-lucide="message-circle" class="w-4 h-4 mr-1"></i>
+                      Chat on WhatsApp
+                    </a>
                   </div>
                 </div>
 
-                <div class="flex items-start">
-                  <div class="flex-shrink-0 bg-gray-800 p-3 rounded-lg">
-                    <i data-lucide="mail" class="h-6 w-6 text-orange-500"></i>
+                <div class="flex items-start group">
+                  <div class="flex-shrink-0 bg-gray-800 p-3 rounded-xl group-hover:bg-blue-600 transition-colors duration-300">
+                    <i data-lucide="mail" class="h-6 w-6 text-primary-500 group-hover:text-white"></i>
                   </div>
                   <div class="ml-5">
                     <h3 class="text-lg font-bold text-white">Email</h3>
-                    <p class="mt-2 text-gray-400 text-sm sm:text-base break-all">support@shreekrishnastore.in</p>
+                    <p class="mt-1 text-gray-400">support@shreekrishnastore.in</p>
                   </div>
                 </div>
 
-                <div class="flex items-start">
-                  <div class="flex-shrink-0 bg-gray-800 p-3 rounded-lg">
-                    <i data-lucide="clock" class="h-6 w-6 text-orange-500"></i>
+                <div class="flex items-start group">
+                  <div class="flex-shrink-0 bg-gray-800 p-3 rounded-xl group-hover:bg-purple-600 transition-colors duration-300">
+                    <i data-lucide="clock" class="h-6 w-6 text-primary-500 group-hover:text-white"></i>
                   </div>
                   <div class="ml-5">
                     <h3 class="text-lg font-bold text-white">Store Timings</h3>
-                    <p class="mt-2 text-gray-400 text-sm sm:text-base">
-                      <span class="block">Monday - Saturday: <span class="text-white">8:00 AM - 9:30 PM</span></span>
-                      <span class="block mt-1">Sunday: <span class="text-white">9:00 AM - 2:00 PM</span></span>
+                    <p class="mt-1 text-gray-400">
+                      <span class="block">Monday - Saturday: <span class="text-white font-semibold">8:00 AM - 9:30 PM</span></span>
+                      <span class="block mt-1">Sunday: <span class="text-white font-semibold">9:00 AM - 2:00 PM</span></span>
                     </p>
                   </div>
                 </div>
               </div>
+
+              <!-- Quick Action Buttons -->
+              <div class="mt-10 flex flex-wrap gap-4">
+                <a href="tel:+919876543210" class="inline-flex items-center px-6 py-3 rounded-full bg-primary-600 hover:bg-primary-700 text-white font-bold transition-all shadow-lg hover:shadow-primary-500/30">
+                  <i data-lucide="phone-call" class="w-5 h-5 mr-2"></i>
+                  Call Now
+                </a>
+                <a href="https://wa.me/919876543210" class="inline-flex items-center px-6 py-3 rounded-full bg-green-600 hover:bg-green-700 text-white font-bold transition-all shadow-lg hover:shadow-green-500/30">
+                  <i data-lucide="message-circle" class="w-5 h-5 mr-2"></i>
+                  WhatsApp
+                </a>
+              </div>
             </div>
 
-            <!-- Map Placeholder -->
-            <div class="order-1 lg:order-2 h-64 sm:h-80 lg:h-full lg:min-h-[400px] w-full rounded-3xl overflow-hidden bg-gray-800 border-4 border-gray-800 shadow-2xl relative group">
-              <img 
+            <!-- Map Section -->
+            <div class="relative">
+              <div class="absolute -inset-4 bg-gradient-to-r from-primary-600 to-red-600 rounded-3xl opacity-20 blur-2xl"></div>
+              <div class="relative h-96 lg:h-[500px] w-full rounded-3xl overflow-hidden bg-gray-800 border-4 border-gray-800 shadow-2xl group">
+                <img 
                   src="https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?q=80&w=1000&auto=format&fit=crop" 
-                  alt="Gokul Dham Map Location" 
-                  class="w-full h-full object-cover opacity-70 group-hover:opacity-50 transition-opacity duration-500 group-hover:scale-105 transform"
-              />
-              <div class="absolute inset-0 flex items-center justify-center">
-                   <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 text-center shadow-xl">
-                      <i data-lucide="map-pin" class="h-10 w-10 sm:h-12 sm:w-12 text-orange-500 mx-auto mb-3 block animate-bounce"></i>
-                      <span class="text-white font-bold text-lg sm:text-xl">Locate Us</span>
-                      <p class="text-gray-200 text-xs sm:text-sm mt-1">Gokul Dham Market</p>
-                   </div>
+                  alt="Gokul Dham Market Location Map" 
+                  class="w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity duration-500 group-hover:scale-105 transform"
+                  loading="lazy"
+                >
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 text-center shadow-2xl transform group-hover:scale-105 transition-transform">
+                    <div class="bg-primary-500 p-4 rounded-full inline-flex mb-4 animate-bounce">
+                      <i data-lucide="map-pin" class="h-8 w-8 text-white"></i>
+                    </div>
+                    <h3 class="text-white font-bold text-2xl mb-2">Find Us Here</h3>
+                    <p class="text-gray-200 mb-4">Gokul Dham Market, Sector 4</p>
+                    <a 
+                      href="https://maps.google.com/?q=28.5707,77.1889" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center px-6 py-3 bg-white text-gray-900 rounded-full font-bold hover:bg-gray-100 transition-colors"
+                    >
+                      <i data-lucide="navigation" class="w-4 h-4 mr-2"></i>
+                      Get Directions
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
             
@@ -362,29 +714,163 @@
 
     <!-- Footer -->
     <footer class="bg-gray-950 border-t border-gray-900">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between">
-          <div class="flex justify-center md:justify-start items-center space-x-2 mb-6 md:mb-0">
-             <i data-lucide="shopping-bag" class="h-6 w-6 text-orange-600"></i>
-             <span class="text-2xl font-bold text-white tracking-tight">
-                Shree Krishna <span class="text-orange-600">Store</span>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+          <!-- Brand -->
+          <div class="col-span-1 md:col-span-2">
+            <div class="flex items-center space-x-2 mb-4">
+              <i data-lucide="store" class="h-8 w-8 text-primary-600"></i>
+              <span class="text-2xl font-bold text-white">
+                Shree Krishna <span class="text-primary-600">Store</span>
               </span>
-          </div>
-          <div class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-8 text-center mb-6 md:mb-0">
-            <a href="#hero" class="text-gray-400 hover:text-white transition-colors">Home</a>
-            <a href="#categories" class="text-gray-400 hover:text-white transition-colors">Products</a>
-            <a href="#contact" class="text-gray-400 hover:text-white transition-colors">Contact</a>
-          </div>
-          <div>
-            <p class="text-center text-gray-500 text-sm">
-              &copy; <span id="year"></span> Shree Krishna General Store.<br class="md:hidden"/> All rights reserved.
+            </div>
+            <p class="text-gray-400 mb-6 max-w-sm">
+              Your trusted neighborhood grocery store since 2010. Quality products, fair prices, and a personal touch that makes us family.
             </p>
+            <div class="flex space-x-4">
+              <a href="#" class="bg-gray-800 p-2 rounded-lg text-gray-400 hover:text-white hover:bg-primary-600 transition-all">
+                <i data-lucide="facebook" class="w-5 h-5"></i>
+              </a>
+              <a href="#" class="bg-gray-800 p-2 rounded-lg text-gray-400 hover:text-white hover:bg-primary-600 transition-all">
+                <i data-lucide="instagram" class="w-5 h-5"></i>
+              </a>
+              <a href="#" class="bg-gray-800 p-2 rounded-lg text-gray-400 hover:text-white hover:bg-primary-600 transition-all">
+                <i data-lucide="twitter" class="w-5 h-5"></i>
+              </a>
+            </div>
           </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h4 class="text-white font-bold mb-4">Quick Links</h4>
+            <ul class="space-y-2">
+              <li><a href="#hero" class="text-gray-400 hover:text-primary-500 transition-colors">Home</a></li>
+              <li><a href="#products" class="text-gray-400 hover:text-primary-500 transition-colors">Products</a></li>
+              <li><a href="#why-us" class="text-gray-400 hover:text-primary-500 transition-colors">Why Us</a></li>
+              <li><a href="#reviews" class="text-gray-400 hover:text-primary-500 transition-colors">Reviews</a></li>
+              <li><a href="#contact" class="text-gray-400 hover:text-primary-500 transition-colors">Contact</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Info -->
+          <div>
+            <h4 class="text-white font-bold mb-4">Contact</h4>
+            <ul class="space-y-2 text-gray-400">
+              <li class="flex items-center">
+                <i data-lucide="map-pin" class="w-4 h-4 mr-2 text-primary-600"></i>
+                Gokul Dham Market, Delhi
+              </li>
+              <li class="flex items-center">
+                <i data-lucide="phone" class="w-4 h-4 mr-2 text-primary-600"></i>
+                +91 98765 43210
+              </li>
+              <li class="flex items-center">
+                <i data-lucide="mail" class="w-4 h-4 mr-2 text-primary-600"></i>
+                support@shreekrishnastore.in
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+          <p class="text-center text-gray-500 text-sm">
+            &copy; <span id="year"></span> Shree Krishna General Store. All rights reserved.
+          </p>
+          <p class="text-center text-gray-600 text-sm mt-2 md:mt-0">
+            Made with <i data-lucide="heart" class="w-4 h-4 inline text-red-500 fill-current"></i> in Delhi
+          </p>
         </div>
       </div>
     </footer>
-    
-    <!-- App Script Loaded at the end -->
-    <script src="script.js"></script>
+
+    <!-- JavaScript -->
+    <script>
+      // Initialize Lucide Icons
+      document.addEventListener('DOMContentLoaded', function() {
+        lucide.createIcons();
+        
+        // Update copyright year
+        document.getElementById('year').textContent = new Date().getFullYear();
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+        
+        function toggleMenu() {
+          isMenuOpen = !isMenuOpen;
+          mobileMenu.classList.toggle('hidden');
+          menuIcon.classList.toggle('hidden');
+          closeIcon.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', isMenuOpen);
+          
+          if (isMenuOpen) {
+            mobileMenu.classList.add('mobile-menu-enter');
+          } else {
+            mobileMenu.classList.remove('mobile-menu-enter');
+          }
+        }
+        
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        
+        // Close menu when clicking a link
+        mobileLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            if (isMenuOpen) toggleMenu();
+          });
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+          if (isMenuOpen && !mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+            toggleMenu();
+          }
+        });
+        
+        // Header scroll effect
+        const header = document.getElementById('header');
+        let lastScroll = 0;
+        
+        window.addEventListener('scroll', () => {
+          const currentScroll = window.pageYOffset;
+          
+          if (currentScroll > 100) {
+            header.classList.add('shadow-md');
+          } else {
+            header.classList.remove('shadow-md');
+          }
+          
+          lastScroll = currentScroll;
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+              target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+              });
+            }
+          });
+        });
+        
+        // Add loading animation to images
+        const images = document.querySelectorAll('img');
+        images.forEach(img => {
+          img.addEventListener('load', function() {
+            this.classList.remove('img-loading');
+          });
+          if (!img.complete) {
+            img.classList.add('img-loading');
+          }
+        });
+      });
+    </script>
   </body>
 </html>
